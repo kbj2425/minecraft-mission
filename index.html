@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마인크래프트 100미션 챌린지</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="mc-logo">⛏️</div>
+      <h1>마인크래프트 100미션 챌린지</h1>
+      <div class="loading-bar-outer"><div class="loading-bar-inner" id="loading-bar"></div></div>
+      <p id="loading-text">로딩 중...</p>
+    </div>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="title-screen" style="display:none">
+    <div class="title-content">
+      <h1 class="pixel-title">🎮 100미션 챌린지</h1>
+      <p class="subtitle">1분 안에 100개의 미션을 클리어하라!</p>
+      <button class="mc-btn" id="start-btn">▶ 게임 시작</button>
+      <button class="mc-btn secondary" id="rules-btn">📋 규칙 보기</button>
+    </div>
+  </div>
+
+  <!-- Rules Screen -->
+  <div id="rules-screen" style="display:none">
+    <div class="rules-content">
+      <h2>📋 게임 규칙</h2>
+      <ul>
+        <li>⏱️ 제한시간: <strong>60초</strong></li>
+        <li>🎯 목표: 100개 미션을 순서대로 클리어</li>
+        <li>🖱️ 좌클릭: 블록 파괴 / 공격</li>
+        <li>🖱️ 우클릭: 블록 설치 / 상호작용</li>
+        <li>⌨️ WASD: 이동 / Space: 점프</li>
+        <li>⌨️ E: 인벤토리 / Q: 아이템 버리기</li>
+        <li>🔢 1~9: 핫바 슬롯 선택</li>
+        <li>🖱️ 스크롤: 핫바 스크롤</li>
+      </ul>
+      <button class="mc-btn" id="back-btn">← 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- Game HUD -->
+  <div id="game-hud" style="display:none">
+    <!-- Timer -->
+    <div id="timer-display">
+      <span id="timer-icon">⏱️</span>
+      <span id="timer-text">60.00</span>
+    </div>
+
+    <!-- Mission Display -->
+    <div id="mission-display">
+      <div id="mission-counter">미션 <span id="current-mission-num">1</span>/100</div>
+      <div id="mission-text">미션 로딩 중...</div>
+      <div id="mission-progress-bar"><div id="mission-progress-fill"></div></div>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">+</div>
+
+    <!-- Hotbar -->
+    <div id="hotbar">
+      <div class="hotbar-slots" id="hotbar-slots"></div>
+    </div>
+
+    <!-- Health & Hunger -->
+    <div id="status-bars">
+      <div id="health-bar">
+        <span id="health-icons"></span>
+      </div>
+      <div id="hunger-bar">
+        <span id="hunger-icons"></span>
+      </div>
+    </div>
+
+    <!-- Block Info -->
+    <div id="block-info"></div>
+
+    <!-- Mini Map -->
+    <div id="mini-mission-list">
+      <div id="mission-list-title">미션 목록</div>
+      <div id="mission-list-items"></div>
+    </div>
+  </div>
+
+  <!-- Inventory -->
+  <div id="inventory-screen" style="display:none">
+    <div id="inventory-panel">
+      <h3>🎒 인벤토리</h3>
+      <div id="inventory-grid"></div>
+      <div id="crafting-section">
+        <h4>🔨 제작</h4>
+        <div id="crafting-grid"></div>
+        <div id="crafting-result"></div>
+        <button id="craft-btn" class="mc-btn small">제작</button>
+      </div>
+      <button id="close-inventory" class="mc-btn">닫기 (E)</button>
+    </div>
+  </div>
+
+  <!-- Pointer Lock Overlay -->
+  <div id="pointer-lock-overlay" style="display:none">
+    <div class="lock-content">
+      <p>클릭하여 게임 시작</p>
+      <p class="small">ESC로 잠금 해제</p>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div id="gameover-screen" style="display:none">
+    <div class="gameover-content">
+      <h1 id="gameover-title">⏰ 시간 초과!</h1>
+      <p id="gameover-subtitle"></p>
+      <div id="final-score"></div>
+      <button class="mc-btn" id="retry-btn">🔄 다시 시도</button>
+      <button class="mc-btn secondary" id="menu-btn">🏠 메인 메뉴</button>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/crafting.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
